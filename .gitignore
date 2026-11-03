@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+capture.py
+dom_search.py
+find_str.py
+test_headless.py
