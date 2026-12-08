@@ -4,3 +4,5 @@ capture.py
 dom_search.py
 find_str.py
 test_headless.py
+bot.log
+*.log

@@ -2,13 +2,21 @@ name: Check STR Rating
 
 on:
   schedule:
-    # Běží každou celou hodinu (v UTC čase)
-    - cron: '0 * * * *'
-  # Umožňuje spustit ručně tlačítkem v GitHubu
+    # GitHub Actions umí nejdřív každých 5 minut — pojistka, když lokální smyčka neběží
+    - cron: "*/5 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "bot.py"
+      - ".github/workflows/check_str.yml"
 
 permissions:
   contents: write
+
+concurrency:
+  group: check-str
+  cancel-in-progress: false
 
 jobs:
   check-rating:
